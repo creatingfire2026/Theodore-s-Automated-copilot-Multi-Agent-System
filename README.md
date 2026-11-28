@@ -1,6 +1,13 @@
 # Theodore-s-Automated-copilot-Multi-Agent-System
 A commanding Copilot‑driven multi‑agent system forged for stability, opportunity, and precision. Financial intelligence, job‑seeking automation, and toolchain optimization unite under a disciplined orchestration core, empowering Theodore’s digital ecosystem to rise, adapt, and endure. And scale with new and exsitinal pioneers in technology sector.
 
+## casper: terminal agent
+
+`casper_cli.py` (console command `casper`) is a terminal client for the Sentinel MCP server. It has
+`status`, `propose`, `sign` (prints the phone command), `execute`, `log` (verifies the audit chain), a
+REPL, and an optional LLM `ask` mode that can only read and propose. It runs on Termux with just
+`cryptography` (`--transport local`). Install, usage and limits: [docs/CASPER.md](docs/CASPER.md).
+
 ## Sentinel MCP server (B3 approval verifier + B4 tools)
 
 `mcp_server.py` is a minimal [Model Context Protocol](https://modelcontextprotocol.io) server
