@@ -1,0 +1,158 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/creatingfire2026/Theodore-s-Automated-copilot-Multi-Agent-System/blob/main/ghost-call-protocol/schema.json",
+  "title": "Ghost Call Protocol spectral reading",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "module",
+    "timestamp",
+    "source",
+    "notes",
+    "sampling",
+    "unavailable_model_internals",
+    "signals"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "module": { "type": "string", "const": "ghost_call_protocol" },
+    "timestamp": { "type": "string", "minLength": 10 },
+    "source": {
+      "type": "string",
+      "enum": ["host_sample", "test_fixture", "events_and_host"]
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fs_hz", "duration_seconds", "n_samples", "window", "detrend"],
+      "properties": {
+        "fs_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "duration_seconds": { "type": "number", "minimum": 0 },
+        "n_samples": { "type": "integer", "minimum": 0 },
+        "window": { "type": "string", "const": "hann" },
+        "detrend": { "type": "boolean", "const": true },
+        "measured_fs_hz": { "type": "number", "exclusiveMinimum": 0 }
+      }
+    },
+    "unavailable_model_internals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "token_activation_density",
+        "attention_weight_entropy",
+        "logits",
+        "model_inference_latency_internals"
+      ],
+      "properties": {
+        "token_activation_density": { "$ref": "#/definitions/unavailable" },
+        "attention_weight_entropy": { "$ref": "#/definitions/unavailable" },
+        "logits": { "$ref": "#/definitions/unavailable" },
+        "model_inference_latency_internals": { "$ref": "#/definitions/unavailable" }
+      }
+    },
+    "signals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "process_cpu_percent",
+        "host_cpu_percent",
+        "process_rss_bytes",
+        "process_io_rate_bytes_per_second",
+        "host_load_average_1m",
+        "tool_shell_wall_latency_seconds",
+        "inter_event_interval_seconds",
+        "message_char_count_proxy",
+        "token_size_proxy",
+        "context_pressure_proxy",
+        "token_activation_density",
+        "attention_weight_entropy",
+        "logits",
+        "model_inference_latency_internals"
+      ],
+      "properties": {
+        "process_cpu_percent": { "$ref": "#/definitions/signal" },
+        "host_cpu_percent": { "$ref": "#/definitions/signal" },
+        "process_rss_bytes": { "$ref": "#/definitions/signal" },
+        "process_io_rate_bytes_per_second": { "$ref": "#/definitions/signal" },
+        "host_load_average_1m": { "$ref": "#/definitions/signal" },
+        "tool_shell_wall_latency_seconds": { "$ref": "#/definitions/signal" },
+        "inter_event_interval_seconds": { "$ref": "#/definitions/signal" },
+        "message_char_count_proxy": { "$ref": "#/definitions/signal" },
+        "token_size_proxy": { "$ref": "#/definitions/signal" },
+        "context_pressure_proxy": { "$ref": "#/definitions/signal" },
+        "token_activation_density": { "$ref": "#/definitions/unavailable" },
+        "attention_weight_entropy": { "$ref": "#/definitions/unavailable" },
+        "logits": { "$ref": "#/definitions/unavailable" },
+        "model_inference_latency_internals": { "$ref": "#/definitions/unavailable" },
+        "test_fixture_sine": { "$ref": "#/definitions/signal" }
+      }
+    }
+  },
+  "definitions": {
+    "unavailable": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["available", "reason"],
+      "properties": {
+        "available": { "const": false },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "signal": {
+      "oneOf": [
+        { "$ref": "#/definitions/unavailable" },
+        { "$ref": "#/definitions/available_spectrum" }
+      ]
+    },
+    "available_spectrum": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "available",
+        "kind",
+        "unit",
+        "description",
+        "fs_hz",
+        "n_samples",
+        "series_mean",
+        "series_std",
+        "dominant_frequency_hz",
+        "period_seconds",
+        "temporal_wavelength_seconds",
+        "temporal_wavelength_note",
+        "spectral_centroid_hz",
+        "band_power",
+        "band_power_unit",
+        "band_power_note"
+      ],
+      "properties": {
+        "available": { "const": true },
+        "kind": {
+          "type": "string",
+          "enum": ["observed", "proxy", "estimate", "test_fixture"]
+        },
+        "unit": { "type": "string", "minLength": 1 },
+        "description": { "type": "string", "minLength": 1 },
+        "fs_hz": { "type": "number", "exclusiveMinimum": 0 },
+        "n_samples": { "type": "integer", "minimum": 8 },
+        "series_mean": { "type": "number" },
+        "series_std": { "type": "number", "minimum": 0 },
+        "dominant_frequency_hz": { "type": "number", "minimum": 0 },
+        "period_seconds": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "temporal_wavelength_seconds": { "type": ["number", "null"], "exclusiveMinimum": 0 },
+        "temporal_wavelength_note": { "type": "string", "minLength": 1 },
+        "spectral_centroid_hz": { "type": "number", "minimum": 0 },
+        "band_power": { "type": "number", "minimum": 0 },
+        "band_power_unit": { "type": "string", "minLength": 1 },
+        "band_power_note": { "type": "string", "minLength": 1 },
+        "peak_note": { "type": "string" },
+        "metadata": { "type": "object" }
+      }
+    }
+  }
+}
