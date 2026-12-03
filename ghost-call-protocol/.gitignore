@@ -1,0 +1,4 @@
+# Real readings stay local. Keep the committed sample only.
+logs/*
+!logs/.gitkeep
+!logs/sample.jsonl
