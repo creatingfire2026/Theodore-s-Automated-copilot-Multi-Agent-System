@@ -58,7 +58,7 @@ test("Ajv 2020-12 rejects structurally invalid fixtures", async () => {
 test("semantic validator accepts valid fixtures and ledger continuity", () => {
   for (const [category, name] of semanticValidFixtures) {
     const targetPath = path.join(fixturesDir, category, name);
-    const result = spawnSync("python", [validatorPath, targetPath], {
+    const result = spawnSync(process.env.PYTHON ?? "python3", [validatorPath, targetPath], {
       encoding: "utf8",
     });
     assert.equal(result.status, 0, result.stdout || result.stderr);
@@ -69,7 +69,7 @@ test("semantic validator accepts valid fixtures and ledger continuity", () => {
 test("semantic validator rejects invalid semantic fixtures", () => {
   for (const [[category, name], expectedMessage] of semanticInvalidFixtures) {
     const targetPath = path.join(fixturesDir, category, name);
-    const result = spawnSync("python", [validatorPath, targetPath], {
+    const result = spawnSync(process.env.PYTHON ?? "python3", [validatorPath, targetPath], {
       encoding: "utf8",
     });
     assert.notEqual(result.status, 0, `${name} should fail semantic validation`);
